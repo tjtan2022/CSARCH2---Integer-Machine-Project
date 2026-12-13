@@ -22,5 +22,5 @@ A responsive, browser-based GUI for Machine 1: Integer Machine.
 The multiplication and division circuit demonstrations use unsigned, non-negative operands. The conversion panel displays both unsigned and signed ranges and representations. Arithmetic output is shown as a 2n-bit product for multiplication and n-bit quotient/remainder for division.
 
 ## Test cases
-The Google Sheet Link here contains test cases organized by Conversion, Multiplication, Division, and Boundary/Validation. 
+The Google Sheet Link here: https://docs.google.com/spreadsheets/d/1a7C_hgQSV2fSuNTCxOWKmpPVDVNatqGnnEKIUIWnFB0/edit?usp=sharing contains test cases organized by Conversion, Multiplication, Division, and Boundary/Validation. 
 

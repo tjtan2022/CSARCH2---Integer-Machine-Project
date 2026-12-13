@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Integer Machine · CSARCH2</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a30;--panel2:#18233e;--line:#293858;--text:#eef4ff;--muted:#9caccb;--cyan:#55d9e8;--violet:#9a83ff;--pink:#ff78b7;--green:#69e3b0;--red:#ff7f89}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#202858 0,transparent 42%),radial-gradient(ellipse at 95% 15%,#163d53 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+header{max-width:1180px;margin:auto;padding:30px 24px 18px;display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{display:flex;align-items:center;gap:13px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;color:#07111f;font-weight:900;font-size:20px;box-shadow:0 8px 28px #55d9e833}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:2px;font-weight:800}.brand h1{font-size:21px;margin:2px 0 0}.tag{border:1px solid #38516c;color:#b9c8e4;padding:8px 12px;border-radius:99px;font-size:12px}
+main{max-width:1180px;margin:auto;padding:0 24px 60px}.hero{padding:22px 0 24px}.hero h2{font-size:clamp(28px,4vw,42px);line-height:1.1;margin:0 0 12px;letter-spacing:-1.4px}.hero h2 span{background:linear-gradient(90deg,var(--cyan),#b29aff,var(--pink));background-clip:text;color:transparent}.hero p{color:var(--muted);max-width:720px;margin:0}
+.tabs{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0 20px}.tab{background:#111a2e;color:#aebcda;border:1px solid var(--line);padding:11px 16px;border-radius:12px;cursor:pointer;font-weight:700}.tab.active{background:linear-gradient(120deg,#17495a,#352c69);color:#fff;border-color:#527e9b;box-shadow:0 6px 20px #0003}
+.layout{display:grid;grid-template-columns:minmax(280px,390px) 1fr;gap:18px}.card{background:linear-gradient(155deg,#151f38f5,#10182bf5);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 16px 45px #0002}.card h3{margin:0 0 4px;font-size:17px}.sub{color:var(--muted);font-size:13px;margin:0 0 18px}.field{margin:14px 0}.field label{display:block;color:#bdcbe4;font-size:12px;font-weight:750;margin-bottom:7px;letter-spacing:.35px}input,select{width:100%;border:1px solid #354767;background:#0b1428;color:#f2f6ff;border-radius:11px;padding:12px 13px;font:inherit;outline:none}input:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #55d9e81c}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hint{color:#8294b6;font-size:11px;margin-top:6px}.btn{width:100%;border:0;border-radius:12px;padding:13px 16px;color:#07111d;background:linear-gradient(100deg,var(--cyan),#a6a0ff);font-weight:900;font-size:14px;cursor:pointer;margin-top:9px;box-shadow:0 8px 22px #55d9e82b}.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}.output{min-height:330px}.empty{height:290px;display:grid;place-items:center;text-align:center;color:#8495b6}.empty .glyph{font-size:42px;margin-bottom:8px}.resultHead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}.pill{font-size:11px;color:var(--green);background:#69e3b014;border:1px solid #69e3b044;padding:5px 9px;border-radius:99px}.resultbox{background:#0b1428;border:1px solid #263958;border-radius:14px;padding:15px;margin:10px 0}.resultbox small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}.bits{font:600 14px/1.8 ui-monospace,SFMono-Regular,monospace;overflow-wrap:anywhere;color:#c5f6ff;letter-spacing:1px}.bits.signed{color:#d4caff}.value{font-size:22px;font-weight:850;letter-spacing:-.5px}.steps{margin-top:16px}.step{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid #26334d}.num{width:27px;height:27px;border-radius:9px;background:#27385a;color:var(--cyan);display:grid;place-items:center;font-weight:800;font-size:12px}.step b{display:block;font-size:13px}.step code{color:#b9c8e4;font-size:12px;overflow-wrap:anywhere}.error{color:var(--red);background:#ff7f8912;border:1px solid #ff7f8944;border-radius:12px;padding:12px;margin-top:12px}.success{color:var(--green)}.footer{color:#7485a5;font-size:12px;text-align:center;margin:25px 0 0}.hidden{display:none}@media(max-width:800px){header{padding-top:20px}.layout{grid-template-columns:1fr}.tag{display:none}}@media(max-width:440px){main{padding:0 14px 40px}header{padding-left:14px;padding-right:14px}.card{padding:17px}.two{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><div class="brand"><div class="logo">IM</div><div><div class="eyebrow">CSARCH2 · SIMULATION LAB</div><h1>Integer Machine</h1></div></div><div class="tag">MACHINE 01 / DIGITAL SYSTEMS</div></header>
+<main><section class="hero"><h2>Think in <span>bits.</span><br>See every operation.</h2><p>Explore integer representation, sequential binary multiplication, and non-restoring division with interactive, step-by-step simulations.</p></section>
+<nav class="tabs"><button class="tab active" data-tab="convert">01 · Conversion</button><button class="tab" data-tab="multiply">02 · Multiplication</button><button class="tab" data-tab="divide">03 · Division</button></nav>
+<div class="layout">
+<section class="card" id="controls">
+<div id="convertForm"><h3>Decimal → Binary</h3><p class="sub">View unsigned magnitude and signed two’s-complement representation.</p>
+<div class="field"><label>DECIMAL INTEGER</label><input id="decimal" value="-13" inputmode="numeric" placeholder="e.g. -13"></div>
+<div class="field"><label>DATA SIZE</label><select id="convBits"></select><div class="hint">Choose 2 bits through 64 bits, or enter a custom width.</div></div>
+<div class="field"><label>CUSTOM WIDTH (OPTIONAL)</label><input id="customConv" type="number" min="2" max="4096" placeholder="Leave blank to use selection"></div>
+<button class="btn" id="convertBtn">Convert integer ↗</button><div id="convertError"></div></div>
+<div id="mathForm" class="hidden"><h3 id="mathTitle">Sequential Multiplier</h3><p class="sub" id="mathDesc">Unsigned shift-and-add circuit trace.</p>
+<div class="field"><label>INPUT FORMAT</label><select id="format"><option value="decimal">Decimal</option><option value="binary">Binary</option></select></div>
+<div class="field"><label id="labelA">OPERAND A</label><input id="operandA" value="13" placeholder="First operand"></div>
+<div class="field"><label id="labelB">OPERAND B</label><input id="operandB" value="5" placeholder="Second operand"></div>
+<div class="field"><label>DATA SIZE (BITS)</label><input id="mathBits" type="number" min="2" max="4096" value="8"></div>
+<div class="hint">Arithmetic operands are interpreted as unsigned values. Each operand must fit the selected width.</div>
+<button class="btn" id="runMath">Run simulation ↗</button><div id="mathError"></div></div>
+</section>
+<section class="card output" id="output"><div class="empty"><div><div class="glyph">⌁</div><b>Your simulation appears here</b><div class="sub">Choose a machine operation and run it to inspect the result.</div></div></div></section>
+</div><div class="footer">INTEGER MACHINE · CSARCH2 SIMULATION PROJECT · Built for learning, one bit at a time.</div></main>
+<script>
+/* =====================================================================
+   Integer Machine · CSARCH2 Machine 1
+   Part 1 (LOGIC)  : pure functions, no DOM access (unit-testable)
+   Part 2 (UI)     : DOM wiring and rendering
+   All integers are BigInt so widths beyond 64 bits stay exact.
+   ===================================================================== */
+
+// ==== LOGIC START ====
+const FULL_LIMIT = 64;      // widths above this only show HEAD + TAIL trace rows
+const HEAD = 8, TAIL = 8;
+
+/** Parse a decimal integer string (optional sign). Throws on anything else. */
+function parseIntStrict(s){
+  if(!/^[+-]?\d+$/.test(s.trim())) throw Error('Enter a valid whole-number integer.');
+  return BigInt(s.trim());
+}
+/** Parse an operand in 'decimal' or 'binary' format into a BigInt. */
+function parseOperand(s,fmt){
+  if(fmt==='binary'){
+    if(!/^[01]+$/.test(s.trim())) throw Error('Binary operands may contain only 0 and 1.');
+    return BigInt('0b'+s.trim());
+  }
+  return parseIntStrict(s);
+}
+/** Validate a data size: whole number, 2..4096 bits. */
+function widthInput(v){
+  const n=Number(v);
+  if(String(v).trim()===''||!Number.isInteger(n)||n<2||n>4096) throw Error('Data size must be a whole number from 2 to 4096 bits.');
+  return n;
+}
+/** Zero-padded binary string of a non-negative BigInt. */
+function bin(v,n){return v.toString(2).padStart(n,'0')}
+/** Space bits in groups of four for readability. */
+function groupBits(s){return s.replace(/(.{4})/g,'$1 ').trim()}
+
+/** Decimal -> unsigned and signed (two's complement) with range checking. */
+function convert(x,n){
+  const N=BigInt(n);
+  const umax=(1n<<N)-1n, smin=-(1n<<(N-1n)), smax=(1n<<(N-1n))-1n;
+  const uok=x>=0n&&x<=umax, sok=x>=smin&&x<=smax;
+  if(!uok&&!sok) throw Error(`Value is outside both ranges. Unsigned: 0 to ${umax}; signed: ${smin} to ${smax}.`);
+  const twos=x<0n?(1n<<N)+x:x;                 // two's complement pattern
+  return {n,umax,smin,smax,uok,sok,ubits:uok?bin(x,n):null,sbits:sok?bin(twos,n):null};
+}
+/** Validate both arithmetic operands (unsigned, must fit in n bits). */
+function checkOperands(a,b,n){
+  const max=(1n<<BigInt(n))-1n;
+  if(a<0n||b<0n) throw Error('This circuit simulation accepts unsigned, non-negative operands only.');
+  if(a>max||b>max) throw Error(`Each operand must fit in ${n} bits (maximum ${max}).`);
+}
+
+/* Trace helpers: for very wide data sizes only the first/last rows are kept. */
+const keep=(i,n)=>n<=FULL_LIMIT||i<HEAD||i>=n-TAIL;
+const gapRow=n=>['⋯ '+(n-HEAD-TAIL)+' middle cycles omitted from display','All cycles are still computed; only the trace rows are hidden above '+FULL_LIMIT+' bits.','⋯'];
+
+/**
+ * Sequential (shift-and-add) unsigned multiplier.
+ * Registers: M = multiplicand, Q = multiplier, A = accumulator (n bits), C = carry.
+ * Each of n cycles: if Q0=1 then C,A <- A+M ; then shift C,A,Q right one bit.
+ * The 2n-bit product ends up in A:Q.
+ */
+function multiply(a,b,n){
+  const N=BigInt(n), mask=(1n<<N)-1n, M=a;
+  let A=0n,Q=b,C=0n; const steps=[]; steps.total=n;
+  const reg=(c,A,Q)=>`C=${c} &nbsp;A=${bin(A,n)} &nbsp;Q=${bin(Q,n)}`;
+  for(let i=0;i<n;i++){
+    if(n>FULL_LIMIT&&i===HEAD) steps.push(gapRow(n));
+    const q0=Q&1n, start=reg(C,A,Q); let action;
+    if(q0===1n){ const s=A+M; C=s>>N; A=s&mask; action=`Q0=1 → C,A = A + M`; }
+    else { action='Q0=0 → no addition'; }
+    const afterAdd=reg(C,A,Q);
+    // arithmetic shift right of the combined C|A|Q register (C becomes 0)
+    let comb=(C<<(2n*N))|(A<<N)|Q; comb>>=1n; C=0n; A=(comb>>N)&mask; Q=comb&mask;
+    if(keep(i,n)) steps.push([`Cycle ${i+1} · Q0 = ${q0}`,
+      `Start: ${start}<br>${action}${q0===1n?` (M=${bin(M,n)})`:''}<br>After add: ${afterAdd}<br>Shift right C,A,Q: ${reg(C,A,Q)}`]);
+  }
+  return {result:(A<<N)|Q, steps, width:2*n};
+}
+
+/**
+ * Unsigned non-restoring divider. A is n+1 bits (sign bit included), Q = dividend, M = divisor.
+ * Each of n cycles: shift A:Q left; if A was >=0 do A-=M else A+=M; Q0 = 1 if A>=0 else 0.
+ * Final step: if A<0 restore remainder with A+=M.
+ */
+function divide(dividend,divisor,n){
+  if(divisor===0n) throw Error('Division by zero is undefined. Enter a non-zero divisor.');
+  const N=BigInt(n), M=divisor, mask=(1n<<N)-1n, amask=(1n<<(N+1n))-1n, sign=1n<<N;
+  const sgn=v=>(v&sign)?v-(1n<<(N+1n)):v;                         // n+1-bit two's complement -> signed
+  const tc=v=>bin(v<0n?(1n<<(N+1n))+v:v,n+1);                      // signed -> n+1-bit string
+  let A=0n,Q=dividend; const steps=[]; steps.total=n;
+  for(let i=0;i<n;i++){
+    if(n>FULL_LIMIT&&i===HEAD) steps.push(gapRow(n));
+    const prev=`A=${tc(A)} &nbsp;Q=${bin(Q,n)}`, wasNeg=A<0n;
+    const msb=(Q>>(N-1n))&1n;
+    Q=(Q<<1n)&mask; A=sgn(((A<<1n)|msb)&amask);                   // shift A:Q left
+    const shifted=`A=${tc(A)} &nbsp;Q=${bin(Q,n)}`;
+    const op=wasNeg?'A = A + M':'A = A − M';
+    A=sgn((wasNeg?A+M:A-M)&amask);
+    if(A>=0n) Q|=1n;                                               // Q0 = 1 when A is non-negative
+    if(keep(i,n)) steps.push([`Iteration ${i+1} · ${op} (A was ${wasNeg?'negative':'non-negative'})`,
+      `Start: ${prev}<br>Shift left A:Q: ${shifted}<br>${op} (M=${tc(M)}) → A=${tc(A)} (${A})<br>Q0 = ${A>=0n?1:0} → Q=${bin(Q,n)}`]);
+  }
+  if(A<0n){ A=sgn((A+M)&amask);
+    steps.push(['Final restore · A is negative',`A = A + M = ${tc(A)} (${A})`,'R']); }
+  return {q:Q,r:A,steps};
+}
+// ==== LOGIC END ====
+
+/* ----------------------------- UI ----------------------------- */
+const $=id=>document.getElementById(id), out=$('output');
+for(let i=2;i<=64;i++) $('convBits').add(new Option(i+' bits',i));
+$('convBits').value='8';
+let mode='convert';
+const EMPTY=t=>`<div class="empty"><div><div class="glyph">⌁</div><b>${t}</b><div class="sub">Enter your values, then run the machine.</div></div></div>`;
+
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===t));
+  mode=t.dataset.tab;
+  $('convertForm').classList.toggle('hidden',mode!=='convert');
+  $('mathForm').classList.toggle('hidden',mode==='convert');
+  const mul=mode==='multiply';
+  $('mathTitle').textContent=mul?'Sequential Binary Multiplier':'Non-Restoring Divider';
+  $('mathDesc').textContent=mul?'Unsigned shift-and-add circuit: registers C, A, Q and M, one multiplier bit per cycle.':'Unsigned non-restoring division trace, one dividend bit per cycle.';
+  $('labelA').textContent=mul?'MULTIPLICAND (M)':'DIVIDEND (Q)';
+  $('labelB').textContent=mul?'MULTIPLIER (Q)':'DIVISOR (M)';
+  $('operandA').value='13'; $('operandB').value=mul?'5':'3';
+  clearErrors(); out.innerHTML=EMPTY('Ready to simulate');
+}));
+function clearErrors(){$('convertError').innerHTML='';$('mathError').innerHTML=''}
+function err(id,msg){$(id).innerHTML='<div class="error">'+msg+'</div>'}
+
+function showConversion(){
+  clearErrors();
+  try{
+    const x=parseIntStrict($('decimal').value), n=widthInput($('customConv').value||$('convBits').value);
+    const c=convert(x,n);
+    out.innerHTML=`<div class="resultHead"><div><div class="eyebrow">CONVERSION COMPLETE</div><h3>Integer representation</h3></div><span class="pill">✓ Conversion checked</span></div>
+    <div class="resultbox"><small>Unsigned binary · ${n} bits</small>${c.uok?`<div class="bits">${groupBits(c.ubits)}</div><div class="hint success">Valid · Decimal interpretation: ${x}</div>`:`<div class="error">Out of range · valid range is 0 to ${c.umax}</div>`}</div>
+    <div class="resultbox"><small>Signed binary · two's complement · ${n} bits</small>${c.sok?`<div class="bits signed">${groupBits(c.sbits)}</div><div class="hint success">Valid · Signed interpretation: ${x}</div>`:`<div class="error">Out of range · valid range is ${c.smin} to ${c.smax}</div>`}</div>
+    <div class="resultbox"><small>Range reference</small><div class="hint">Unsigned: 0 … ${c.umax}<br>Signed: ${c.smin} … ${c.smax}</div></div>`;
+  }catch(e){err('convertError',e.message)}
+}
+$('convertBtn').onclick=showConversion;
+
+function renderMath(title,summary,steps,finalHtml){
+  out.innerHTML=`<div class="resultHead"><div><div class="eyebrow">SIMULATION COMPLETE</div><h3>${title}</h3></div><span class="pill">✓ ${steps.total} cycles</span></div>${summary}
+  <div class="steps"><h3>Machine trace</h3>${steps.map((s,i)=>`<div class="step"><div class="num">${s[2]??(i+1)}</div><div><b>${s[0]}</b><code>${s[1]}</code></div></div>`).join('')}</div>${finalHtml}`;
+}
+$('runMath').onclick=()=>{
+  clearErrors();
+  try{
+    const n=widthInput($('mathBits').value), fmt=$('format').value;
+    const a=parseOperand($('operandA').value,fmt), b=parseOperand($('operandB').value,fmt);
+    checkOperands(a,b,n);
+    const nameA=mode==='multiply'?'M (multiplicand)':'Dividend', nameB=mode==='multiply'?'Q (multiplier)':'M (divisor)';
+    const info=`<div class="resultbox"><small>Operands · ${fmt} input · ${n}-bit width</small><div class="bits">${nameA} = ${bin(a,n)} (${a})<br>${nameB} = ${bin(b,n)} (${b})</div></div>`;
+    if(mode==='multiply'){
+      const r=multiply(a,b,n), w=r.width;
+      renderMath('Sequential binary multiplication',info,r.steps,`<div class="resultbox"><small>Final product (A:Q) · ${w} bits</small><div class="value success">${r.result}</div><div class="bits">${groupBits(bin(r.result,w))}</div><div class="hint">${a} × ${b} = ${r.result}</div></div>`);
+    }else{
+      const r=divide(a,b,n);
+      renderMath('Non-restoring binary division',info,r.steps,`<div class="resultbox"><small>Final quotient (Q) · ${n} bits</small><div class="value success">${r.q}</div><div class="bits">${groupBits(bin(r.q,n))}</div></div><div class="resultbox"><small>Remainder (A) · ${n} bits</small><div class="value">${r.r}</div><div class="bits">${groupBits(bin(r.r,n))}</div><div class="hint">${a} ÷ ${b} = ${r.q} remainder ${r.r}</div></div>`);
+    }
+  }catch(e){err('mathError',e.message)}
+};
+</script></body></html>
